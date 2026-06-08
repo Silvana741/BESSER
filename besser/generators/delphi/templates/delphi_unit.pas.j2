@@ -1,0 +1,33 @@
+{% import "delphi_types.py.j2" as delphi_types %}
+unit {{ class_obj.name }};
+
+interface
+
+uses
+  System.SysUtils;
+
+type
+  T{{ class_obj.name }} = class
+  private
+{% for attr in class_obj.attributes %}
+    F{{ attr.name | pascal }}: {{ delphi_types.get_type(attr.type.name) }};
+{% endfor %}
+{% for attr in class_obj.attributes %}
+    procedure Set{{ attr.name | pascal }}(const Value: {{ delphi_types.get_type(attr.type.name) }});
+{% endfor %}
+  public
+{% for attr in class_obj.attributes %}
+    property {{ attr.name | pascal }}: {{ delphi_types.get_type(attr.type.name) }} read F{{ attr.name | pascal }} write Set{{ attr.name | pascal }};
+{% endfor %}
+  end;
+
+implementation
+
+{% for attr in class_obj.attributes %}
+procedure T{{ class_obj.name }}.Set{{ attr.name | pascal }}(const Value: {{ delphi_types.get_type(attr.type.name) }});
+begin
+  F{{ attr.name | pascal }} := Value;
+end;
+
+{% endfor %}
+end.

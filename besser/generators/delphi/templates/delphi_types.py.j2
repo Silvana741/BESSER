@@ -1,0 +1,24 @@
+{# Maps a B-UML primitive data type name to an Object Pascal (Delphi) type. #}
+{% macro get_type(attr_type) %}
+    {%- if attr_type == "str" -%}
+string
+    {%- elif attr_type == "text" -%}
+string
+    {%- elif attr_type == "int" -%}
+Integer
+    {%- elif attr_type == "float" -%}
+Double
+    {%- elif attr_type == "bool" -%}
+Boolean
+    {%- elif attr_type == "date" -%}
+TDate
+    {%- elif attr_type == "datetime" -%}
+TDateTime
+    {%- elif attr_type == "time" -%}
+TTime
+    {%- elif attr_type == "uuid" -%}
+TGUID
+    {%- else -%}
+string
+    {%- endif -%}
+{% endmacro %}

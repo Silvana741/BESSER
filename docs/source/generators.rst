@@ -118,6 +118,7 @@ Generate code for various frameworks and programming languages:
    generators/python
    generators/pydantic
    generators/java
+   generators/delphi
    generators/flutter
    generators/react
 

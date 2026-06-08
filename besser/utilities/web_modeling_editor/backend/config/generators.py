@@ -6,6 +6,7 @@ from typing import Dict, Any, NamedTuple
 from besser.generators.django import DjangoGenerator
 from besser.generators.python_classes import PythonGenerator
 from besser.generators.java_classes import JavaGenerator
+from besser.generators.delphi import DelphiGenerator
 from besser.generators.pydantic_classes import PydanticGenerator
 from besser.generators.sql_alchemy import SQLAlchemyGenerator
 from besser.generators.sql import SQLGenerator
@@ -60,6 +61,13 @@ SUPPORTED_GENERATORS: Dict[str, GeneratorInfo] = {
         generator_class=PydanticGenerator,
         output_type="file",
         file_extension=".py",
+        category="object_oriented",
+        requires_class_diagram=True
+    ),
+    "delphi": GeneratorInfo(
+        generator_class=DelphiGenerator,
+        output_type="zip",
+        file_extension=".zip",
         category="object_oriented",
         requires_class_diagram=True
     ),
@@ -242,6 +250,8 @@ def get_filename_for_generator(generator_type: str, base_name: str = "output") -
         return "flutter_app.zip"
     elif generator_type == "terraform":
         return "terraform.zip"
+    elif generator_type == "delphi":
+        return "delphi_project.zip"
     elif generator_type == "pytorch":
         return "pytorch_nn.py"
     elif generator_type == "tensorflow":
